@@ -1,35 +1,37 @@
 import React from 'react';
+import { useLang } from '../contexts/LanguageContext';
 
 const BASE = import.meta.env.BASE_URL;
 
-const footerLinks = {
-  'Quick Links': [
-    { name: 'Home', href: '#home' },
-    { name: 'About Us', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Services', href: '#services' },
-    { name: 'Contact', href: '#contact' },
-  ],
-  Projects: [
-    { name: 'AV Grand Residency', href: '#projects' },
-    { name: 'AV Serenity Villas', href: '#projects' },
-    { name: 'AV Business Park', href: '#projects' },
-    { name: 'AV Heights', href: '#projects' },
-    { name: 'AV Lakeside', href: '#projects' },
-  ],
-  Services: [
-    { name: 'Residential', href: '#services' },
-    { name: 'Commercial', href: '#services' },
-    { name: 'Hospitality', href: '#services' },
-    { name: 'Retail', href: '#services' },
-    { name: 'Property Management', href: '#services' },
-  ],
-};
-
 export default function Footer() {
+  const { t } = useLang();
+
+  const footerLinks = {
+    [t.footer.quickLinks]: [
+      { name: t.footer.home, href: '#home' },
+      { name: t.footer.aboutUs, href: '#about' },
+      { name: t.footer.projects, href: '#projects' },
+      { name: t.footer.services, href: '#services' },
+      { name: t.footer.contact, href: '#contact' },
+    ],
+    [t.footer.projects]: [
+      { name: 'AV Grand Residency', href: '#projects' },
+      { name: 'AV Serenity Villas', href: '#projects' },
+      { name: 'AV Business Park', href: '#projects' },
+      { name: 'AV Heights', href: '#projects' },
+      { name: 'AV Lakeside', href: '#projects' },
+    ],
+    [t.footer.services]: [
+      { name: 'Residential', href: '#services' },
+      { name: 'Commercial', href: '#services' },
+      { name: 'Hospitality', href: '#services' },
+      { name: 'Retail', href: '#services' },
+      { name: 'Property Management', href: '#services' },
+    ],
+  };
+
   return (
     <footer className="bg-navy-950 text-gray-400">
-      {/* Main footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand column */}
@@ -38,13 +40,11 @@ export default function Footer() {
               <img
                 src={`${BASE}images/logo.png`}
                 alt="AV Builders"
-                className="h-14 w-auto brightness-0 invert"
+                className="h-14 w-auto"
               />
             </a>
             <p className="text-gray-400 leading-relaxed mb-6 max-w-sm">
-              One of India&apos;s most trusted real estate developers, delivering
-              excellence in residential, commercial, and hospitality projects
-              for over 25 years.
+              {t.footer.description}
             </p>
             <div className="flex gap-3">
               {['facebook', 'twitter', 'instagram', 'linkedin', 'youtube'].map(
@@ -102,17 +102,17 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            &copy; {new Date().getFullYear()} AV Builders. All rights reserved.
+            &copy; {new Date().getFullYear()} {t.footer.copyright}
           </p>
           <div className="flex gap-6 text-sm">
             <a href="#" className="text-gray-500 hover:text-gold-400 transition-colors">
-              Privacy Policy
+              {t.footer.privacy}
             </a>
             <a href="#" className="text-gray-500 hover:text-gold-400 transition-colors">
-              Terms of Service
+              {t.footer.terms}
             </a>
             <a href="#" className="text-gray-500 hover:text-gold-400 transition-colors">
-              Sitemap
+              {t.footer.sitemap}
             </a>
           </div>
         </div>

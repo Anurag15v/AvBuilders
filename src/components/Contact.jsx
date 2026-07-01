@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useLang } from '../contexts/LanguageContext';
 
 export default function Contact() {
   const [ref, isVisible] = useScrollAnimation();
   const [submitted, setSubmitted] = useState(false);
+  const { t } = useLang();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -11,8 +13,17 @@ export default function Contact() {
     setTimeout(() => setSubmitted(false), 3000);
   };
 
+  const projectNames = [
+    'AV Grand Residency',
+    'AV Serenity Villas',
+    'AV Business Park',
+    'AV Heights',
+    'AV Meadows',
+    'AV Lakeside',
+  ];
+
   return (
-    <section id="contact" className="py-20 md:py-28 bg-gray-50">
+    <section id="contact" className="py-20 md:py-28 bg-gray-50 dark:bg-navy-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={ref} className="text-center mb-14">
           <span
@@ -20,14 +31,14 @@ export default function Contact() {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            Get In Touch
+            {t.contact.subheading}
           </span>
           <h2
             className={`section-heading transition-all duration-700 delay-100 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            Contact <span className="text-gold-500">Us</span>
+            {t.contact.heading1}<span className="text-gold-500">{t.contact.heading2}</span>
           </h2>
         </div>
 
@@ -39,44 +50,36 @@ export default function Contact() {
           {/* Contact info */}
           <div className="lg:col-span-2 space-y-8">
             <div>
-              <h3 className="text-xl font-bold text-navy-900 mb-4">Corporate Office</h3>
-              <p className="text-gray-600 leading-relaxed">
-                AV Builders Tower, 42 MG Road,<br />
-                Bangalore, Karnataka 560001,<br />
-                India
+              <h3 className="text-xl font-bold text-navy-900 dark:text-white mb-4">{t.contact.office}</h3>
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed whitespace-pre-line">
+                {t.contact.address}
               </p>
             </div>
 
             <div className="space-y-4">
-              <a
-                href="tel:+918001234567"
-                className="flex items-center gap-4 group"
-              >
+              <a href="tel:+918001234567" className="flex items-center gap-4 group">
                 <div className="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-500 flex items-center justify-center group-hover:bg-gold-500 group-hover:text-white transition-all duration-300">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-400">Call Us</div>
-                  <div className="text-navy-900 font-semibold group-hover:text-gold-500 transition-colors">
+                  <div className="text-sm text-gray-400">{t.contact.callUs}</div>
+                  <div className="text-navy-900 dark:text-white font-semibold group-hover:text-gold-500 transition-colors">
                     +91 800-123-4567
                   </div>
                 </div>
               </a>
 
-              <a
-                href="mailto:info@avbuilders.com"
-                className="flex items-center gap-4 group"
-              >
+              <a href="mailto:info@avbuilders.com" className="flex items-center gap-4 group">
                 <div className="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-500 flex items-center justify-center group-hover:bg-gold-500 group-hover:text-white transition-all duration-300">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-400">Email Us</div>
-                  <div className="text-navy-900 font-semibold group-hover:text-gold-500 transition-colors">
+                  <div className="text-sm text-gray-400">{t.contact.emailUs}</div>
+                  <div className="text-navy-900 dark:text-white font-semibold group-hover:text-gold-500 transition-colors">
                     info@avbuilders.com
                   </div>
                 </div>
@@ -89,15 +92,15 @@ export default function Contact() {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-400">Working Hours</div>
-                  <div className="text-navy-900 font-semibold">Mon - Sat: 9AM - 7PM</div>
+                  <div className="text-sm text-gray-400">{t.contact.workingHours}</div>
+                  <div className="text-navy-900 dark:text-white font-semibold">{t.contact.hours}</div>
                 </div>
               </div>
             </div>
 
             {/* Social links */}
             <div>
-              <div className="text-sm text-gray-400 mb-3">Follow Us</div>
+              <div className="text-sm text-gray-400 mb-3">{t.contact.followUs}</div>
               <div className="flex gap-3">
                 {['facebook', 'twitter', 'instagram', 'linkedin'].map((social) => (
                   <button
@@ -129,82 +132,79 @@ export default function Contact() {
           <div className="lg:col-span-3">
             <form
               onSubmit={handleSubmit}
-              className="bg-white rounded-2xl shadow-xl p-8 md:p-10 space-y-6"
+              className="bg-white dark:bg-navy-950 rounded-2xl shadow-xl p-8 md:p-10 space-y-6"
             >
-              <h3 className="text-xl font-bold text-navy-900 mb-2">
-                Schedule a Site Visit
+              <h3 className="text-xl font-bold text-navy-900 dark:text-white mb-2">
+                {t.contact.formTitle}
               </h3>
-              <p className="text-gray-500 text-sm mb-6">
-                Fill in your details and our team will get back to you within 24 hours.
+              <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">
+                {t.contact.formDesc}
               </p>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                    Full Name
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                    {t.contact.fullName}
                   </label>
                   <input
                     type="text"
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm"
-                    placeholder="John Doe"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-navy-700 bg-white dark:bg-navy-900 text-gray-900 dark:text-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm"
+                    placeholder={t.contact.namePlaceholder}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                    Phone Number
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                    {t.contact.phone}
                   </label>
                   <input
                     type="tel"
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm"
-                    placeholder="+91 98765 43210"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-navy-700 bg-white dark:bg-navy-900 text-gray-900 dark:text-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm"
+                    placeholder={t.contact.phonePlaceholder}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                  Email Address
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                  {t.contact.email}
                 </label>
                 <input
                   type="email"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm"
-                  placeholder="john@example.com"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-navy-700 bg-white dark:bg-navy-900 text-gray-900 dark:text-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm"
+                  placeholder={t.contact.emailPlaceholder}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                  Interested In
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                  {t.contact.interestedIn}
                 </label>
                 <select
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm text-gray-700"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-navy-700 bg-white dark:bg-navy-900 text-gray-700 dark:text-gray-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm"
                   defaultValue=""
                 >
                   <option value="" disabled>
-                    Select a project
+                    {t.contact.selectProject}
                   </option>
-                  <option>AV Grand Residency</option>
-                  <option>AV Serenity Villas</option>
-                  <option>AV Business Park</option>
-                  <option>AV Heights</option>
-                  <option>AV Meadows</option>
-                  <option>AV Lakeside</option>
-                  <option>Other</option>
+                  {projectNames.map((name) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                  <option>{t.contact.other}</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                  Message
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                  {t.contact.message}
                 </label>
                 <textarea
                   rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm resize-none"
-                  placeholder="Tell us about your requirements..."
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-navy-700 bg-white dark:bg-navy-900 text-gray-900 dark:text-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition-all text-sm resize-none"
+                  placeholder={t.contact.messagePlaceholder}
                 />
               </div>
 
@@ -217,11 +217,11 @@ export default function Contact() {
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    Thank You! We&apos;ll Contact You Soon
+                    {t.contact.thankYou}
                   </>
                 ) : (
                   <>
-                    Send Enquiry
+                    {t.contact.sendEnquiry}
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
