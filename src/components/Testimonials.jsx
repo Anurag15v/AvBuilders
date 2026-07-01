@@ -1,39 +1,16 @@
 import React, { useState } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-
-const testimonials = [
-  {
-    name: 'Rajesh Kumar',
-    role: 'Homeowner, AV Grand Residency',
-    text: 'Moving into AV Grand Residency was one of the best decisions we have made. The quality of construction, attention to detail, and the luxurious amenities have exceeded our expectations. AV Builders truly delivers on their promise of excellence.',
-    rating: 5,
-  },
-  {
-    name: 'Priya Sharma',
-    role: 'Investor, AV Business Park',
-    text: 'As an investor, I have worked with multiple developers, but AV Builders stands out for their transparency, timely delivery, and exceptional build quality. The returns on my investment in AV Business Park have been remarkable.',
-    rating: 5,
-  },
-  {
-    name: 'Anil Reddy',
-    role: 'Homeowner, AV Serenity Villas',
-    text: 'The villa community at AV Serenity is nothing short of a paradise. From the lush landscaping to the world-class clubhouse, every detail has been thoughtfully designed. Living here feels like being on a permanent vacation.',
-    rating: 5,
-  },
-  {
-    name: 'Meera Patel',
-    role: 'Homeowner, AV Lakeside',
-    text: 'What sets AV Builders apart is their after-sales service. Even after two years of living at AV Lakeside, their maintenance team is responsive and efficient. The lakeside views from our apartment are absolutely breathtaking.',
-    rating: 5,
-  },
-];
+import { useLang } from '../contexts/LanguageContext';
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
   const [ref, isVisible] = useScrollAnimation();
+  const { t } = useLang();
+
+  const items = t.testimonials.items;
 
   return (
-    <section id="testimonials" className="py-20 md:py-28 bg-white">
+    <section id="testimonials" className="py-20 md:py-28 bg-white dark:bg-navy-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={ref} className="text-center mb-14">
           <span
@@ -41,14 +18,14 @@ export default function Testimonials() {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            Testimonials
+            {t.testimonials.subheading}
           </span>
           <h2
             className={`section-heading transition-all duration-700 delay-100 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            What Our <span className="text-gold-500">Customers Say</span>
+            {t.testimonials.heading1}<span className="text-gold-500">{t.testimonials.heading2}</span>
           </h2>
         </div>
 
@@ -57,11 +34,9 @@ export default function Testimonials() {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
           }`}
         >
-          {/* Main testimonial card */}
           <div className="relative bg-navy-900 rounded-3xl p-8 md:p-12 text-center overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl" />
             <div className="relative z-10">
-              {/* Quote icon */}
               <svg
                 className="w-12 h-12 text-gold-500/30 mx-auto mb-6"
                 fill="currentColor"
@@ -70,9 +45,8 @@ export default function Testimonials() {
                 <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151C7.546 6.068 5.983 8.789 5.983 11H10v10H0z" />
               </svg>
 
-              {/* Stars */}
               <div className="flex justify-center gap-1 mb-6">
-                {Array.from({ length: testimonials[current].rating }).map((_, i) => (
+                {Array.from({ length: 5 }).map((_, i) => (
                   <svg
                     key={i}
                     className="w-5 h-5 text-gold-400"
@@ -85,36 +59,34 @@ export default function Testimonials() {
               </div>
 
               <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl mx-auto italic">
-                &ldquo;{testimonials[current].text}&rdquo;
+                &ldquo;{items[current]?.text}&rdquo;
               </p>
 
-              {/* Avatar & Name */}
               <div className="flex flex-col items-center gap-2">
                 <div className="w-14 h-14 rounded-full bg-gold-500 flex items-center justify-center text-white text-xl font-bold">
-                  {testimonials[current].name.charAt(0)}
+                  {items[current]?.name.charAt(0)}
                 </div>
                 <div>
                   <div className="text-white font-semibold text-lg">
-                    {testimonials[current].name}
+                    {items[current]?.name}
                   </div>
                   <div className="text-gray-400 text-sm">
-                    {testimonials[current].role}
+                    {items[current]?.role}
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Navigation dots */}
           <div className="flex justify-center gap-3 mt-8">
-            {testimonials.map((_, i) => (
+            {items.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
                   i === current
                     ? 'bg-gold-500 scale-125'
-                    : 'bg-gray-300 hover:bg-gold-300'
+                    : 'bg-gray-300 dark:bg-gray-600 hover:bg-gold-300'
                 }`}
                 aria-label={`View testimonial ${i + 1}`}
               />
